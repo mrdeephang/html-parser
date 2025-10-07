@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML Parser</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>🌐 HTML Parser</h1>
+      <p class="subtitle">Enter any website URL to fetch its HTML</p>
+
+      <form method="POST">
+        <input
+          type="text"
+          name="url"
+          placeholder="https://example.com"
+          required
+          value="{{ url or '' }}"
+        />
+        <button type="submit">Parse HTML</button>
+      </form>
+
+      {% if error %}
+      <div class="error">{{ error }}</div>
+      {% elif html %}
+      <h2>Parsed HTML for {{ url }}</h2>
+      <div class="output">
+        <pre>{{ html|e }}</pre>
+      </div>
+      <button onclick="copyHTML()">Copy HTML</button>
+      {% endif %}
+    </div>
+
+    <script>
+      function copyHTML() {
+        const pre = document.querySelector(".output pre");
+        if (!pre) return;
+        navigator.clipboard.writeText(pre.innerText).then(() => {
+          alert("HTML copied to clipboard!");
+        });
+      }
+    </script>
+  </body>
+</html>
